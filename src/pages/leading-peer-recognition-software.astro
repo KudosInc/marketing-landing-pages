@@ -2,7 +2,7 @@
 import '../styles/global.css';
 import MobileFormCta from '../components/MobileFormCta.astro';
 import HeroG2Badges from '../components/HeroG2Badges.astro';
-import { exitIntentModalsEnabled } from '../config/landing-pages';
+import { exitIntentModalsEnabled, landingPageFormId, shortLandingPageFormEnabled } from '../config/landing-pages';
 
 const currentYear = new Date().getFullYear();
 const legalLinks = {
@@ -56,7 +56,7 @@ const legalLinks = {
   </nav>
 
   <!-- Hero Section -->
-  <section class="hero">
+  <section class:list={['hero', { 'hero--short-form': shortLandingPageFormEnabled }]}>
     <div class="container">
       <div class="hero-content">
         <p class="hero-label">Peer Recognition Software</p>
@@ -83,7 +83,7 @@ const legalLinks = {
       <div class="form-card" id="top-form">
         <h2 class="form-card-title">Schedule a 30-minute call</h2>
         <div class="hubspot-form hubspot-form-hero">
-          <div class="hs-form-frame" data-form-role="main" data-region="na1" data-form-id="752783ec-f67e-493a-8251-642812d70938" data-portal-id="21201461"></div>
+          <div class="hs-form-frame" data-form-role="main" data-region="na1" data-form-id={landingPageFormId()} data-portal-id="21201461"></div>
         </div>
       </div>
     </div>

@@ -358,6 +358,31 @@ input, select, button {
   box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
 }
 
+.hero--short-form .form-card {
+  min-height: 0;
+}
+
+@media (min-width: 992px) {
+  .hero--short-form .container {
+    --hero-label-line-height: 1.2rem;
+    --hero-label-gap: 16px;
+    align-items: flex-start;
+  }
+
+  .hero--short-form .hero-content {
+    top: 0;
+  }
+
+  .hero--short-form .hero-label {
+    line-height: var(--hero-label-line-height);
+    margin-bottom: var(--hero-label-gap);
+  }
+
+  .hero--short-form .form-card {
+    margin-top: calc(var(--hero-label-line-height) + var(--hero-label-gap));
+  }
+}
+
 .form-card-title {
   color: var(--grey);
   font-size: 1.7em;

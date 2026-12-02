@@ -4,7 +4,7 @@ import MobileFormCta from './MobileFormCta.astro';
 import AnalyticsChart from './AnalyticsChart.astro';
 import IntegrationsSection from './IntegrationsSection.astro';
 import HeroG2Badges from './HeroG2Badges.astro';
-import { exitIntentModalsEnabled } from '../config/landing-pages';
+import { exitIntentModalsEnabled, landingPageFormId, shortLandingPageFormEnabled } from '../config/landing-pages';
 
 interface Props {
   isThankYou?: boolean;
@@ -13,7 +13,7 @@ interface Props {
   hideHeaderActions?: boolean;
 }
 
-const { isThankYou = false, isHealthcare = false, mainFormId = '752783ec-f67e-493a-8251-642812d70938', hideHeaderActions = false } = Astro.props;
+const { isThankYou = false, isHealthcare = false, mainFormId, hideHeaderActions = false } = Astro.props;
 const hasHealthcareRewardsExtras = Astro.slots.has('healthcare-rewards-extras');
 const currentYear = new Date().getFullYear();
 const thankYouLogoHref = 'https://www.kudos.com/?utm_source=ppc-landing-pages&utm_medium=thank-you-page-logo&utm_campaign=employee-recognition&utm_content=header-logo';
@@ -89,7 +89,7 @@ const legalLinks = {
   </nav>
 
   <!-- Hero Section -->
-  <section class:list={['hero', { 'hero-thank-you': isThankYou }]}>
+  <section class:list={['hero', { 'hero-thank-you': isThankYou, 'hero--short-form': !isThankYou && shortLandingPageFormEnabled }]}>
     <div class="container">
       <div class="hero-content">
         {isThankYou ? (
@@ -147,7 +147,7 @@ const legalLinks = {
         <div class="form-card" id="top-form">
           <h2 class="form-card-title">{hasHealthcareRewardsExtras ? 'Explore Kudos Rewards in a 30-minute call' : 'Schedule a 30-minute call'}</h2>
           <div class="hubspot-form hubspot-form-hero">
-            <div class="hs-form-frame" data-form-role="main" data-region="na1" data-form-id={mainFormId} data-portal-id="21201461"></div>
+            <div class="hs-form-frame" data-form-role="main" data-region="na1" data-form-id={landingPageFormId(mainFormId)} data-portal-id="21201461"></div>
           </div>
         </div>
       )}
