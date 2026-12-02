@@ -1,4 +1,6 @@
-# Roll back the short landing page form
+# Roll back landing page changes
+
+## Short HubSpot form
 
 The short HubSpot form is used for the main form on every form-bearing landing page, including the `/demo-video` dialog. One setting controls the embeds and the compact card layouts.
 
@@ -13,3 +15,9 @@ The short HubSpot form is used for the main form on every form-bearing landing p
 | Demo Video | `b72aaabd-9629-4fc4-9e90-dc35f7cf6d40` |
 
 To restart the experiment, set the flag to `true` and redeploy. This restores the short form (`9665d85f-7d09-4a63-a21f-5553f2b5b5cf`) and the compact card layouts. Before launching, verify the HubSpot submission flow, including lead routing, conversion tracking, and access to the demo video after submission.
+
+## Support and Existing Client Login links
+
+1. In [src/config/landing-pages.ts](../src/config/landing-pages.ts), set `landingPageHeaderActionsEnabled` to `true` to restore both links independently of the form experiment.
+2. Run `npm run build` and preview `/employee-recognition` and `/employee-rewards` at desktop width. Both links should appear in the header on those pages. Page-specific header settings still apply, so routes such as `/OA/employee-recognition` keep their logo-only header.
+3. Merge into `main` and verify the links after the GitHub Pages deployment. Set the flag back to `false` and redeploy to hide the links again.

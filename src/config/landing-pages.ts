@@ -1,4 +1,5 @@
 export const exitIntentModalsEnabled = false;
+export const landingPageHeaderActionsEnabled = false;
 
 export const shortLandingPageFormEnabled = true;
 

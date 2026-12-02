@@ -4,6 +4,7 @@ import MobileFormCta from './MobileFormCta.astro';
 import AnalyticsChart from './AnalyticsChart.astro';
 import IntegrationsSection from './IntegrationsSection.astro';
 import HeroG2Badges from './HeroG2Badges.astro';
+import LandingPageHeaderActions from './LandingPageHeaderActions.astro';
 import { exitIntentModalsEnabled, landingPageFormId, shortLandingPageFormEnabled } from '../config/landing-pages';
 
 interface Props {
@@ -79,12 +80,7 @@ const legalLinks = {
       ) : (
         <span class="logo"><img src="/images/kudos-logo.svg" alt="Kudos"></span>
       )}
-      {!hideHeaderActions && (
-        <div class="nav-actions">
-          <a href="https://support.kudosnow.com/hc/en-us" class="nav-text-link">Support</a>
-          <a href="https://give.kudosnow.com/" class="nav-text-link">Existing Client Login</a>
-        </div>
-      )}
+      {!hideHeaderActions && <LandingPageHeaderActions />}
     </div>
   </nav>
 
